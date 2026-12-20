@@ -17,13 +17,16 @@ public class AccountPage {
             By.xpath("//a[contains(.,'Logged in as')]");
 
     By deleteAccount =
-            By.xpath("//a[contains(.,'Delete Account')]");
+            By.cssSelector("a[href='/delete_account']");
 
     By logout =
-            By.xpath("//a[contains(.,'Logout')]");
+            By.cssSelector("a[href='/logout']");
 
     By accountDeleted =
             By.xpath("//b[text()='Account Deleted!']");
+
+    By continueButton =
+            By.cssSelector("[data-qa='continue-button']");
 
     public AccountPage(WebDriver driver) {
 
@@ -42,12 +45,22 @@ public class AccountPage {
 
     public void deleteAccount() {
 
-        driver.findElement(deleteAccount).click();
+        wait.until(
+                ExpectedConditions.elementToBeClickable(deleteAccount)
+        ).click();
     }
 
     public void logout() {
 
-        driver.findElement(logout).click();
+        wait.until(
+                ExpectedConditions.elementToBeClickable(logout)
+        ).click();
+
+        try {
+            Thread.sleep(2000);
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
     }
 
     public boolean isAccountDeleted() {
@@ -57,14 +70,10 @@ public class AccountPage {
         ).isDisplayed();
     }
 
-    By continueButton =
-            By.cssSelector("[data-qa='continue-button']");
-
     public void clickContinue() {
 
         wait.until(
                 ExpectedConditions.elementToBeClickable(continueButton)
         ).click();
     }
-
 }

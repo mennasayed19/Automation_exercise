@@ -36,4 +36,13 @@ public class BaseTest {
             driver.quit();
         }
     }
+    public void sleep(int seconds) {
+
+        try {
+            Thread.sleep(seconds * 1000);
+        }
+        catch (InterruptedException e) {
+            e.printStackTrace();
+        }
+    }
 }
